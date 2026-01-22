@@ -16,40 +16,50 @@ import Privacy from './pages/Privacy';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import WhyCoachesChooseUs from './components/WhyCoachesChooseUs';
+import CancellationPolicyPage from './pages/CancellationPolicyPage';
+import ShippingPolicy from './pages/ShippingPolicy';
+
+
+// Import both components
+import BackToTop from './components/BackToTop';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-white pb-20">
-      <main className="flex-grow">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Review />
-                <Hero />
-                <TestimonialsMarquee />
-                <BeforeAfterMarquee />
-                <PerfectForSection />
-                <PainTruthSection />
-                <Bonuses />
-                <WhyCoachesChooseUs />
-                <QASection />
-              </>
-            }
-          />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/refund" element={<Refund />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </main>
-
-      {/* Sticky bar is now always visible */}
-      <StickyBar />
-
-      <Footer />
+    <div>
+      <ScrollToTop /> {/* Renders the global scroll handler */}
+      <div className="min-h-screen flex flex-col bg-white pb-20">
+        <main className="flex-grow">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <>
+                  <Review />
+                  <Hero />
+                  <TestimonialsMarquee />
+                  <BeforeAfterMarquee />
+                  <PerfectForSection />
+                  <PainTruthSection />
+                  <Bonuses />
+                  <WhyCoachesChooseUs />
+                  <QASection />
+                </>
+              }
+            />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/cancellation" element={<CancellationPolicyPage />} />
+            <Route path="/shipping-policy" element={<ShippingPolicy />} />
+            <Route path="/refund" element={<Refund />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+        <StickyBar />
+        <Footer />
+      </div>
+      <BackToTop /> {/* Renders the floating scroll-to-top button */}
     </div>
   );
 }

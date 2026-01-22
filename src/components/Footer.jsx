@@ -1,14 +1,25 @@
-import { Mail, Phone, Instagram } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Mail, Phone, Instagram, Youtube, Send } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import logo from "../assets/scale100million logo.png";
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+  const location = useLocation();
+
+  const handleLogoClick = () => {
+    // Scroll to the top if the user is already on the homepage
+    if (location.pathname === "/") {
+      window.scrollTo(0, 0);
+    }
   };
+
+  useEffect(() => {
+    // This effect runs on page load and route changes.
+    // If we're on the homepage, ensure the page is at the top.
+    if (location.pathname === "/") {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
 
   return (
     <footer className="relative bg-white text-black pt-2 pb-6 md:pt-6 md:pb-20 overflow-hidden">
@@ -18,13 +29,8 @@ export default function Footer() {
       <div className="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 mt-2 md:mt-6">
         {/* Left - Logo + Contact Us */}
         <div className="flex flex-col items-center md:items-start space-y-6">
-          {/* Logo with click handler */}
-          <Link to="/" onClick={scrollToTop} className="cursor-pointer">
-            <img
-              src={logo}
-              alt="Scale100Million Logo"
-              className="h-6 w-auto"
-            />
+          <Link to="/" onClick={handleLogoClick} className="cursor-pointer">
+            <img src={logo} alt="Scale100Million Logo" className="h-6 w-auto" />
           </Link>
 
           {/* Contact Us Heading */}
@@ -55,6 +61,24 @@ export default function Footer() {
               <Instagram size={16} className="shrink-0" />
               <span>@scale100million</span>
             </a>
+            <a
+              href="https://www.youtube.com/@scale100million-yt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 hover:underline"
+            >
+              <Youtube size={16} className="shrink-0" />
+              <span>Youtube</span>
+            </a>
+            <a
+              href="https://t.me/+SSG0wArwUcQyYTc1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 hover:underline"
+            >
+              <Send size={16} className="shrink-0" />
+              <span>Telegram</span>
+            </a>
           </div>
         </div>
 
@@ -63,8 +87,18 @@ export default function Footer() {
           <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
           <ul className="flex flex-col items-start md:items-end space-y-2 text-sm text-gray-700">
             <li>
+              <Link to="/shipping-policy" className="hover:underline block">
+                Shipping Policy
+              </Link>
+            </li>
+            <li>
               <Link to="/terms" className="hover:underline block">
                 Terms & Conditions
+              </Link>
+            </li>
+            <li>
+              <Link to="/cancellation" className="hover:underline block">
+                Cancellation Policy
               </Link>
             </li>
             <li>

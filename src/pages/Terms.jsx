@@ -1,8 +1,10 @@
 // src/pages/Terms.jsx
+import { Link } from 'react-router-dom';
+
 export default function Terms() {
   const allSections = [
     {
-      id: 1,
+      id: "services",
       title: "Services",
       content: (
         <p className="pl-0">
@@ -12,7 +14,7 @@ export default function Terms() {
       ),
     },
     {
-      id: 2,
+      id: "payments",
       title: "Payments",
       content: (
         <ul className="list-outside space-y-2 pl-5">
@@ -28,7 +30,17 @@ export default function Terms() {
       ),
     },
     {
-      id: 3,
+      id: "billing-information",
+      title: "Billing Information",
+      content: (
+        <p className="pl-0">
+          The services offered on this website are provided by <strong>Abhay Mukund Lagad</strong>.
+          All payments, invoices, and billing-related communications will be issued under the name <strong>Abhay Mukund Lagad</strong>.
+        </p>
+      ),
+    },
+    {
+      id: "refund-policy",
       title: "Refund Policy",
       content: (
         <p className="pl-0">
@@ -42,7 +54,7 @@ export default function Terms() {
       ),
     },
     {
-      id: 4,
+      id: "user-obligations",
       title: "User Obligations",
       content: (
         <p className="pl-0">
@@ -52,7 +64,7 @@ export default function Terms() {
       ),
     },
     {
-      id: 5,
+      id: "limitation-of-liability",
       title: "Limitation of Liability",
       content: (
         <p className="pl-0">
@@ -63,7 +75,7 @@ export default function Terms() {
       ),
     },
     {
-      id: 6,
+      id: "governing-law",
       title: "Governing Law",
       content: (
         <p className="pl-0">
@@ -74,7 +86,7 @@ export default function Terms() {
   ];
 
   return (
-    <div className="min-h-screen bg-white  text-black">
+    <div className="min-h-screen bg-white text-black">
       <div className="max-w-4xl mx-auto px-6 py-16">
         {/* Page Heading */}
         <h1 className="text-4xl font-extrabold text-black mb-12 text-left">
@@ -91,9 +103,9 @@ export default function Terms() {
         {/* All sections in one simple box */}
         <div className="bg-white/5 backdrop-blur-md rounded-xl border border-black/50 shadow-md p-6 hover:bg-white/10 transition-all duration-300 space-y-6 text-left">
           {allSections.map((section) => (
-            <div key={section.id}>
+            <div key={section.id} id={section.id}>
               <h2 className="text-lg font-semibold text-black mb-2">
-                {section.id}. {section.title}
+                {section.id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
               </h2>
               <div className="text-gray-600 leading-relaxed">
                 {section.content}

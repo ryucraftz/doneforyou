@@ -25,7 +25,7 @@ export default function Hero() {
 
         {/* Subheading */}
         <h2 className="my-4 text-[15px] sm:text-sm md:text-base lg:text-lg font-medium text-gray-700 leading-snug mx-auto px-6">
-          AI-Powered, Done-For-You Client Acquisition System That brings Ready-to-Invest Clients On 100% Autopilot.
+          AI-Powered, Done-For-You Client Acquisition System That brings Ready-to-Invest High Ticket Clients On 100% Autopilot.
         </h2>
 
         {/* ✅ KeyBenefits section */}

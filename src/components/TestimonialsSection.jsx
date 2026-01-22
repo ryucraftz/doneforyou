@@ -4,6 +4,8 @@ import snehaProtrait from "../assets/sneha-protrait.jpg";
 import sourav from "../assets/sourav.jpg";
 import prashant from "../assets/prashant.jpg";
 import sula from "../assets/sula.jpg";
+import video1 from "../assets/Video-1.mp4";
+import video2 from "../assets/Video-2.mp4";
 
 export default function TestimonialsMarquee() {
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
@@ -18,7 +20,7 @@ export default function TestimonialsMarquee() {
     {
       name: "Sourav",
       text: "The Scale100Million team feels like an extension of my business, handling the backend so I can focus fully on coaching.",
-      result: "Hit 5X growth in Revenue in only 3 months.",
+      result: "Scaled my revenue to 9 lakh per month in 4.5 months",
       image: sourav,
     },
     {
@@ -89,12 +91,20 @@ export default function TestimonialsMarquee() {
           <video
             className="w-[260px] sm:w-[300px] md:w-[300px] h-[300px] object-cover rounded-xl shadow-lg flex-shrink-0"
             controls
-            src="/path-to-video1.mp4"
+            src={video1}
+            autoPlay
+            loop
+            muted
+            playsInline
           />
           <video
             className="w-[260px] sm:w-[300px] md:w-[300px] h-[300px] object-cover rounded-xl shadow-lg flex-shrink-0"
             controls
-            src="/path-to-video2.mp4"
+            src={video2}
+            autoPlay
+            loop
+            muted
+            playsInline
           />
         </div>
       </div>
